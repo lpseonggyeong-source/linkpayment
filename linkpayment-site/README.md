@@ -9,17 +9,13 @@
 index.html                      메인(랜딩)
 company.html                    회사소개
 payments.html                   결제 서비스 목록
-payments-card.html              카드결제
-payments-virtual-account.html   가상계좌
-payments-easy-pay.html          간편결제
+payments-card.html              카드결제(인증)
 payments-payment-link.html      SMS·URL 결제
 payments-manual.html            수기결제
+                                (가상계좌는 목록에 '준비 중'으로만 표시, 간편결제는 미지원)
 solutions.html                  플랫폼·솔루션 목록
 solutions-linku.html            LinkU(링크유)
 solutions-sportsnote.html       스포츠노트(구 케어아이)
-solutions-table-order.html      테이블오더
-solutions-smart-order.html      스마트오더
-solutions-kiosk.html            키오스크
 trust.html                      신뢰·공시
 trust-notices-settlement-protection-2026-10-01.html   공시 상세
 onboarding.html                 도입 안내
@@ -32,6 +28,7 @@ assets/css/site.css             모든 페이지 공통 스타일
 assets/js/site.js               모든 페이지 공통 동작
 assets/img/                     이미지
 assets/data/card-error-codes.json   에러 코드 원본 데이터(참고용)
+sitemap.xml · robots.txt · llms.txt 검색엔진·AI 크롤러용 파일
 ```
 
 ## 자주 하는 수정
@@ -62,6 +59,14 @@ assets/data/card-error-codes.json   에러 코드 원본 데이터(참고용)
 **링크 공유 썸네일**
 카카오톡·슬랙 등에 링크를 붙였을 때 보이는 이미지는 `assets/img/og-image.jpg`(1200×630)입니다. 같은 이름으로 덮어쓰면 바뀝니다.
 각 HTML의 `og:image`·`og:url`은 `https://www.linkpayment.co.kr/` 기준 주소라, 다른 도메인에 올리면 그 주소로 바꿔야 썸네일이 보입니다. 메신저는 이미지를 캐시하므로, 바꾼 뒤 바로 반영되지 않으면 각 서비스의 캐시 초기화 도구를 쓰세요.
+
+**검색엔진·AI 답변 엔진(SEO·AEO)**
+- `sitemap.xml`: 검색엔진에 제출할 페이지 목록입니다. 네이버 서치어드바이저와 구글 서치콘솔에 사이트를 등록한 뒤 이 주소를 제출하세요.
+- `robots.txt`: 모든 페이지 수집을 허용하고 사이트맵 위치를 알려 줍니다(404 페이지는 제외).
+- `llms.txt`: AI 크롤러용 회사·페이지 요약입니다.
+- 각 HTML `<head>`의 `<script type="application/ld+json">`: 회사 정보(상호, 등록번호, 주소, 연락처), 페이지 경로, 서비스, FAQ를 기계가 읽는 형식으로 담고 있습니다. 회사 정보가 바뀌면 이 부분도 함께 바꿔야 합니다(변환 도구로 다시 내보내면 자동 반영).
+- 파비콘: `assets/img/favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, 회사 로고(구조화 데이터용) `logo-512.png`.
+- 모든 주소는 `https://www.linkpayment.co.kr/` 기준입니다.
 
 ## 동작 규칙 (site.js)
 
