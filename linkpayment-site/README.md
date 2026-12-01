@@ -11,8 +11,7 @@ company.html                    회사소개
 payments.html                   결제 서비스 목록
 payments-card.html              카드결제(인증)
 payments-payment-link.html      SMS·URL 결제
-payments-manual.html            수기결제
-                                (가상계좌는 목록에 '준비 중'으로만 표시, 간편결제는 미지원)
+                                (가상계좌는 목록에 '준비 중'으로만 표시, 간편결제는 미지원, 수기결제는 숨김 처리)
 solutions.html                  플랫폼·솔루션 목록
 solutions-linku.html            LinkU(링크유)
 solutions-sportsnote.html       스포츠노트(구 케어아이)
